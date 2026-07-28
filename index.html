@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workflow Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo" aria-hidden="true">✦</div>
+      <h1 class="title">AI Workflow Advisor</h1>
+    </header>
+
+    <div id="workflow-status-banner" class="ui-status ui-status--empty hidden" role="status" aria-live="polite"></div>
+
+    <nav id="workflow-progress" class="workflow-progress hidden" aria-label="Workflow progress"></nav>
+
+    <div id="workflow-actions" class="workflow-actions hidden">
+      <button type="button" id="workflow-back-btn" class="option-btn">Back</button>
+      <button type="button" id="workflow-continue-btn" class="submit-btn">Continue</button>
+      <button type="button" id="workflow-edit-goal-btn" class="option-btn">Edit Goal</button>
+      <button type="button" id="workflow-edit-answers-btn" class="option-btn">Edit Answers</button>
+      <button type="button" id="workflow-restart-btn" class="option-btn">Restart</button>
+      <button type="button" id="workflow-copy-prompt-btn" class="submit-btn hidden">Copy Prompt</button>
+      <button type="button" id="workflow-submit-response-btn" class="submit-btn hidden">Submit AI Response</button>
+      <button type="button" id="workflow-finish-btn" class="submit-btn hidden">Finish Task</button>
+    </div>
+
+    <section id="goal-section" class="prompt-section">
+      <p class="subtitle">What do you want to accomplish today?</p>
+
+      <form id="goal-form" class="goal-form" novalidate>
+        <label for="goal-input" class="sr-only">Your goal</label>
+        <textarea
+          id="goal-input"
+          class="goal-input"
+          name="goal"
+          rows="4"
+          placeholder="Describe what you'd like to accomplish…"
+          required
+        ></textarea>
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </section>
+
+    <section id="task-understanding-section" class="chat-section hidden" aria-live="polite">
+      <div id="task-understanding-content"></div>
+    </section>
+
+    <section id="chat-section" class="chat-section hidden" aria-live="polite">
+      <div id="intake-progress" class="intake-progress hidden"></div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div id="chat-options" class="chat-options hidden" role="group" aria-label="Answer options"></div>
+      <form id="chat-reply-form" class="goal-form chat-reply-form hidden" novalidate>
+        <label for="chat-reply-input" class="sr-only">Your answer</label>
+        <textarea
+          id="chat-reply-input"
+          class="goal-input"
+          name="reply"
+          rows="2"
+          placeholder="Type your answer…"
+          required
+        ></textarea>
+        <button type="submit" class="submit-btn">Send</button>
+      </form>
+    </section>
+
+    <section id="workflow-analysis-section" class="chat-section hidden" aria-live="polite">
+      <div id="workflow-analysis-content"></div>
+    </section>
+
+    <section id="recommendation-section" class="chat-section hidden" aria-live="polite">
+      <div id="recommendation-content"></div>
+    </section>
+
+    <section id="prompt-section" class="chat-section hidden" aria-live="polite">
+      <div id="prompt-content"></div>
+    </section>
+
+    <section id="feedback-section" class="chat-section hidden" aria-live="polite">
+      <div id="feedback-content"></div>
+    </section>
+
+    <section id="next-prompt-section" class="chat-section hidden" aria-live="polite">
+      <div id="next-prompt-content"></div>
+    </section>
+
+    <section id="workflow-complete-section" class="chat-section hidden" aria-live="polite">
+      <div id="workflow-complete-content"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="app-footer-title">AI Workflow Advisor</p>
+    <p class="app-footer-version">Version 1.0 (MVP)</p>
+  </footer>
+
+  <script src="core/task-understanding.js"></script>
+  <script src="core/goal-extraction.js"></script>
+  <script src="core/adaptive-intake.js"></script>
+  <script src="core/workflow-analysis.js"></script>
+  <script src="core/platformDatabase.js"></script>
+  <script src="core/platformRecommendation.js"></script>
+  <script src="core/modelRecommendation.js"></script>
+  <script src="core/promptGeneration.js"></script>
+  <script src="core/iterativePrompt.js"></script>
+  <script src="js/task-understanding-ui.js"></script>
+  <script src="js/intake-progress-ui.js"></script>
+  <script src="js/workflow-analysis-ui.js"></script>
+  <script src="js/recommendation-prompt-ui.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/intake-engine.js"></script>
+  <script src="js/workflow-session.js"></script>
+  <script src="js/workflow-progress-ui.js"></script>
+  <script src="js/workflow-controller.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
